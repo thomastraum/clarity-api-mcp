@@ -1,0 +1,47 @@
+{
+  "name": "clarity-api-mcp",
+  "version": "0.1.0",
+  "description": "Bun MCP server for the Clarity AI upscaler API (crystal, crystal-video, clarity, clarity-pro)",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thomastraum/clarity-api-mcp.git"
+  },
+  "homepage": "https://github.com/thomastraum/clarity-api-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/thomastraum/clarity-api-mcp/issues"
+  },
+  "bin": {
+    "clarity-api-mcp": "bin/clarity-api-mcp"
+  },
+  "files": [
+    "bin",
+    "src",
+    "docs",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "bun src/index.ts",
+    "dev": "bun --watch src/index.ts",
+    "smoke-test": "bun scripts/smoke-test.ts",
+    "test": "bun test"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "clarity-ai",
+    "upscaler",
+    "bun"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "engines": {
+    "bun": ">=1.1.0"
+  }
+}

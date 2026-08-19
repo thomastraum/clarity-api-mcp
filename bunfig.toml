@@ -1,0 +1,9 @@
+[install]
+optional = false
+
+[run]
+# package.json scripts use Bun Shell, so FOO=bar prefixes work on Windows.
+silent = false
+
+[test]
+preload = ["./src/env.ts"]

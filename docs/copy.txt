@@ -1,0 +1,123 @@
+Documentation
+One endpoint, multiple upscalers. Pick a mode and send a POST request.
+
+Crystal
+Crystal Video
+Clarity
+Clarity Pro
+Crystal Upscaler API
+
+High-precision upscaling method that respects the original image perfectly. Exceptional for faces, skin, portraits, and products - delivers outstanding results across all image types.
+Example Request:
+
+curl -s -X POST \
+  "https://api-upscale.clarityai.co"
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{
+        "mode": "crystal",
+        "image": "https://website.com/image.png",
+        "scale_factor": 2,
+        "creativity": 0,
+        "output_format": "jpg"
+}'
+
+Parameters:
+
+image: URL to the input image
+mode: "crystal"
+scale_factor: value between 1 and 200 (optional, default: 2)
+creativity: value between 0 and 10 (optional, default: 0)
+output_format: "jpg" or "png" (optional, default: "jpg")
+target_megapixels: value between 0.001 and 1500 (optional, alternative to scale_factor)
+webhook: URL for receiving the result (optional)
+Crystal 🎬 Video Upscaler API
+
+High-precision video upscaling method that respects the original video perfectly. Uses the same crystal-clear technology as the Crystal image upscaler, optimized for video content.
+Example Request:
+
+curl -s -X POST \
+  "https://api-upscale.clarityai.co"
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{
+        "mode": "crystal-video",
+        "video": "https://website.com/video.mp4",
+        "scale_factor": 2
+}'
+
+Parameters:
+
+video: URL to the input video
+mode: "crystal-video"
+scale_factor: value between 1 and 200 (optional, default: 2)
+webhook: URL for receiving the result (optional)
+Clarity Upscaler API
+
+Classic Clarity upscaler with fine grained control over the upscaling process, offering multiple parameters to adjust the output quality and style. Mode accepts both "clarity" and "creative" (legacy alias).
+Example Request:
+
+curl -s -X POST \
+  "https://api-upscale.clarityai.co"
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{
+        "mode": "clarity",
+        "image": "https://website.com/image.png",
+        "creativity": 0,
+        "resemblance": 0,
+        "dynamic": 0,
+        "fractality": 0,
+        "scale_factor": 2,
+        "style": "default",
+        "postprocessing": "none",
+        "prompt": "",
+        "webhook": "https://webhook.site/123"
+}'
+
+Parameters:
+
+image: URL to the input image
+mode: "clarity" (or "creative", both work)
+creativity: value between -10 and 10
+resemblance: value between -10 and 10
+dynamic: value between -10 and 10
+fractality: value between -10 and 10
+scale_factor: value between 2 and 16
+style: "default", "portrait", or "anime"
+postprocessing: "none" or "sharpen" (optional)
+prompt: string (optional)
+webhook: URL for receiving the result (optional)
+Clarity Pro Upscaler API
+
+Next generation Clarity upscaler built for portraits, skin and top quality results. Only four inputs: image, creativity, scale factor and output format. Pricing: $0.03 per output megapixel (minimum $0.03 per image). Max output 64 MP (roughly 8k).
+Example Request:
+
+curl -s -X POST \
+  "https://api-upscale.clarityai.co"
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{
+        "mode": "clarity-pro",
+        "image": "https://website.com/image.png",
+        "creativity": 0,
+        "scale_factor": 2,
+        "output_format": "png"
+}'
+
+Parameters:
+
+image: URL to the input image
+mode: "clarity-pro"
+creativity: value between -10 and 10 (optional, default: 0)
+scale_factor: 2, 4, 8 or 16 (optional, default: 2)
+output_format: "png" or "jpg" (optional, default: "png")
+webhook: URL for receiving the result (optional)
+Response & webhooks
+
+Response:
+
+All upscaler modes will either return the direct image URL or send it to your webhook URL if provided. Every JSON response also includes credit_cost (credits charged, 1 credit = $0.01) and cost_usd (the same amount in US dollars) next to your updated balance.
+Webhook (optional)
+
+When your image is ready, Clarity AI can send you a webhook at the URL you have provided in the 'webhook' parameter. If you not provide a webhook you will recieve a response with the image URL.
